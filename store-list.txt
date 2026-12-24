@@ -1,0 +1,78 @@
+# VIRTUAL ODYSSEY STORE LIST
+# The store reads this file from the website when somebody arrives. Change it, upload it, and the store shows the change.
+# The same file is built into the world, for when the website can't be reached.
+#
+# Every game has its own block. Keep the words before the colons as they are.
+#   price    the big price at the top. Write Free for a free game.
+#   was      the old price, shown crossed out. Fill it in and the game counts as "On sale". Leave it empty when there is no sale.
+#   note     one short line under the price, such as when the sale ends. It can be empty.
+#   store    one line for each shop, best one first, up to four:  name | small line | price | link
+#   trailer  a YouTube link.
+# If something in a block is wrong, that game keeps the values it already had. In Unity, VOVR > Check Store List says what is wrong.
+# Shop links must lead to meta.com, steampowered.com, sidequestvr.com, itch.io or picoxr.com.
+
+checked: Dec 23
+
+game: Blade and Sorcery
+price: From $23.99
+was:
+note:
+store: Meta Quest | Nomad. Plays on the headset | $23.99 | https://www.meta.com/experiences/blade-sorcery-nomad/2031826350263349/
+store: Steam | Needs a VR gaming PC | $23.99 | https://store.steampowered.com/app/629730/
+store: PICO | Nomad. Plays on the headset | $29.99 | https://store-global.picoxr.com/detail/1/7106687947487019013
+store: Meta for PC | Needs a VR gaming PC | $29.99 | https://www.meta.com/experiences/pcvr/blade-sorcery/2472374902778951/
+trailer: https://www.youtube.com/watch?v=XBJhiVwllu8
+
+game: DodgeALL
+price: $7.99
+was: $11.99
+note: Sale ends about Jan 3
+store: Meta Quest | Plays on the headset | $7.99 | https://www.meta.com/experiences/dodgeall/5477835475651321/
+trailer: https://www.youtube.com/watch?v=gcvGYpqWTug
+
+game: Rave Gazebo
+price: $14.99
+was:
+note:
+store: Meta Quest | Plays on the headset | $14.99 | https://www.meta.com/experiences/rave-gazebo/3779499565478673/
+store: Steam | Needs a VR gaming PC | $14.99 | https://store.steampowered.com/app/2676750
+trailer: https://www.youtube.com/watch?v=p84Y2hhyPvk
+
+game: XO Odyssey
+price: $3.99
+was:
+note:
+store: Meta Quest | Plays on the headset | $3.99 | https://www.meta.com/experiences/xo-odyssey/24090200357298214/
+trailer: https://www.youtube.com/watch?v=U5hSPnO9yqw
+
+game: Medita VR
+price: $1.99
+was:
+note:
+store: Meta Quest | Plays on the headset | $1.99 | https://www.meta.com/experiences/medita-vr/25138380385833686/
+trailer: https://www.youtube.com/watch?v=G8ulTd7SpoI
+
+game: Falling Space Rocks
+price: Free
+was:
+note:
+store: Meta Quest | Plays on the headset | Free | https://www.meta.com/experiences/falling-space-rocks/8975883302447796/
+store: SideQuest | Plays on the headset | Free | https://sidequestvr.com/app/42147/falling-space-rocks
+store: itch.io | Download it yourself | Name a price | https://elisaunitydev.itch.io/falling-space-rocks
+trailer: https://www.youtube.com/watch?v=wmKumaLimEQ
+
+game: Hidden Objects Tropical Island
+price: Free
+was:
+note:
+store: Meta Quest | Plays on the headset | Free | https://www.meta.com/experiences/hidden-objects-tropical-island/9440555046003438/
+store: SideQuest | Plays on the headset | Free | https://sidequestvr.com/app/42410/hidden-objects-tropical-island
+store: itch.io | Download it yourself | Name a price | https://elisaunitydev.itch.io/hidden-objects-tropical-island
+trailer: https://www.youtube.com/watch?v=pjKMIcxj7xQ
+
+game: Shadow Mend
+price: Free
+was:
+note: A demo of about 20 minutes
+store: SideQuest | Plays on the headset | Free | https://sidequestvr.com/app/38524/shadow-mend
+trailer: https://www.youtube.com/watch?v=Dqy8l0wePtU
