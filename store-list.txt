@@ -10,7 +10,8 @@
 #   note     one short line under the price, such as when the sale ends. It can be empty.
 #   rating   the stars and how many people gave them:  4.8 | 18 ratings. Leave it empty when there are none.
 #   store    one line for each shop, best one first, up to four:  name | small line | price | link
-#   trailer  a YouTube link.
+#            A game that no shop has yet: write Coming soon as its price and leave the store lines out. Add a store line later and the button appears.
+#   trailer  a YouTube link. It can be empty: the stall then shows a picture from the game.
 # "take home" is the short web address people type on their phone to open their list. While it is empty, the store doesn't speak of phones or codes.
 # "quick page" is the folder with the same page on this website, which never sleeps: the button "Open my list" in the store opens it. While it is empty, the button opens the "take home" address.
 # If something in a block is wrong, that game keeps the values it already had. In Unity, VOVR > Check Store List says what is wrong.
@@ -107,3 +108,13 @@ note: A demo of about 20 minutes
 rating: 5.0 | 2 reviews
 store: SideQuest | Plays on the headset | Free | https://sidequestvr.com/app/38524/shadow-mend
 trailer: https://www.youtube.com/watch?v=Dqy8l0wePtU
+
+game: Gravekin VR
+number: 9
+price: Free
+was:
+ends:
+note: For PC VR. An early version
+rating:
+store: itch.io | Needs a VR gaming PC | Free | https://virtualodysseyvr.itch.io/gravekin-vr?secret=skfBV4vYLbr7oiMyAQnE3iotP5s
+trailer:

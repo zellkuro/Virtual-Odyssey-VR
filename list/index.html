@@ -65,7 +65,7 @@ function read(text) {
       else if (l[0] === 'price' || l[0] === 'was' || l[0] === 'ends' || l[0] === 'note') g[l[0]] = l[1];
     });
     if (g.was && /^\d{4}-\d\d-\d\d$/.test(g.ends) && g.ends < today()) { var sale = g.price.replace('From ', ''); if (sale.length <= 8) g.shops.forEach(function (s) { if (s.cost === sale) s.cost = g.was; }); g.price = g.price.replace(sale, function () { return g.was; }); g.was = g.note = ''; } // the sale is over
-    if (g.shops.length) games[g.number] = g;
+    if (g.shops.length || g.price.toLowerCase() === 'coming soon') games[g.number] = g; // a game that no shop has yet is on the list too
   });
   return { games: games, checked: checked };
 }
@@ -79,7 +79,7 @@ function card(g) {
   side.appendChild(el('h2', '', g.name)); if (g.was) price.appendChild(el('s', '', g.was)); side.appendChild(price); if (g.note) side.appendChild(el('div', 'note', g.note));
   if (g.film) { var f = el('a', 'film', 'Watch the trailer'); f.href = 'https://www.youtube.com/watch?v=' + g.film; f.target = '_blank'; f.rel = 'noopener'; side.appendChild(f); }
   top.appendChild(side); g.shops.forEach(function (s, k) { var a = el('a', 'shop' + (k ? '' : ' first')), t = el('span'); a.href = s.link; a.target = '_blank'; a.rel = 'noopener'; t.appendChild(el('b', '', s.name)); if (s.line) t.appendChild(el('small', '', s.line)); a.appendChild(t); a.appendChild(el('span', '', s.cost)); shops.appendChild(a); });
-  box.appendChild(shops); return panel;
+  if (!g.shops.length) shops.appendChild(el('div', 'note', 'No shop has it yet. Keep your code and look here again later.')); box.appendChild(shops); return panel;
 }
 var list = null, turn = 0;
 function load() { return list ? Promise.resolve(list) : fetch(LIST).then(function (r) { if (!r.ok) throw new Error('list ' + r.status); return r.text(); }).then(function (t) { var l = read(t); if (!Object.keys(l.games).length) throw new Error('empty list'); return list = l; }); }
