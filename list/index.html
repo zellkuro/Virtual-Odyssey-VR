@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- "My list": what people see on their phone after they saved games in the VR store. They type the short code from the sign in the store.
+     The code IS the list (see StoreHome.cs in the Unity project; both sides must keep the same rules). Nothing is stored or sent from here: no accounts, no cookies, no counting.
+     Games, prices and shop links come from the same online list the store reads. Needs nothing else, so this one file can stand on any website. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My list | Virtual Odyssey VR</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b0b0b"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src https://i.ytimg.com data:; connect-src 'self' https://zellkuro.github.io; base-uri 'none'; form-action 'none'">
+<style>
+:root{--red:#7A1212;--white:#F3F3F3;--ink:#0b0b0b;--grey:#c9ccd0;--soft:#444}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:#123c40;color:var(--ink);font:18px/1.45 Bahnschrift,'DIN Alternate','Roboto Condensed','Segoe UI',system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.panel{background:var(--ink);padding:4px;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);margin-bottom:18px}
+.panel>div{background:var(--white);padding:22px 20px;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+.brand{color:var(--white);letter-spacing:.14em;font-size:15px;margin:4px 0 16px;text-align:center}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px}h2{font-size:25px;line-height:1.15;margin:0}p{margin:0 0 14px}
+label{display:block;font-weight:700;margin-bottom:6px}
+.type{display:flex;gap:10px}
+input{flex:1;min-width:0;height:64px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font-family:inherit;font-weight:700;font-size:34px;line-height:1;letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:0 0 0 .22em}
+button,.shop{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:0;cursor:pointer;text-decoration:none}
+button{min-height:52px;padding:0 20px;font-weight:700}button.main{background:var(--red);color:#fff;height:64px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid #2a9aa3;outline-offset:2px}
+.say{margin:14px 0 0;font-weight:700}.say:empty{display:none}.bad{color:var(--red)}
+.game .top{display:flex;gap:16px;align-items:flex-start}.game img{width:148px;aspect-ratio:16/9;object-fit:cover;background:var(--ink);border:3px solid var(--ink);flex:none;display:block}
+.price{font-size:23px;font-weight:700;margin-top:4px}.price s{font-weight:400;font-size:18px;color:#555;margin-left:8px}.note{color:var(--soft);font-size:16px}
+.shops{display:grid;gap:8px;margin-top:16px}.shop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px;min-height:56px;line-height:1.2}.shop b{display:block}.shop small{color:var(--soft);font-size:15px}.shop span:last-child{font-weight:700;white-space:nowrap}
+.shop.first{background:var(--red);color:#fff}.shop.first small{color:#fff}
+.film{display:inline-block;margin-top:6px;color:var(--ink);font-weight:700;text-underline-offset:4px;padding:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.foot{color:#d5e4e5;font-size:15px;text-align:center}.foot p{margin:0 0 8px}
+@media(max-width:430px){.game .top{flex-direction:column;gap:12px}.game img{width:100%}}
+[hidden]{display:none!important}
+</style></head><body><main>
+<div class="brand">VIRTUAL ODYSSEY VR</div>
+<section class="panel"><div>
+ <h1>Your games from the store</h1><p id="intro">Type the code from the sign in the VR store.</p>
+ <form id="form" class="type"><input id="code" aria-label="Your code" aria-describedby="say" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" maxlength="12" placeholder="84K"><button class="main">Show</button></form>
+ <p id="say" class="say" role="status"></p>
+ <div id="keep" class="row" style="margin-top:16px" hidden><button id="share" type="button">Send this list to myself</button><span id="shared" class="note" role="status"></span></div>
+</div></section>
+<div id="games"></div>
+<div class="foot"><p id="checked"></p><p id="earn" hidden>We may earn a commission if you buy through these links.</p><p>Your code holds the list itself. Nothing about you is saved here.</p></div>
+</main><script>
+// ----- the same rules as StoreHome.cs -----
+var LETTERS = '0123456789ABCDEFGHJKMNPQRSTVWXYZ', START = 7;
+function clean(text) { return String(text).toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1').replace(/U/g, 'V'); }
+function numbersIn(text) { // the games' numbers (from 1), or null when the code isn't right
+  var t = clean(text), check = START, found = [], i, k, five; if (t.length < 2) return null;
+  for (i = 0; i < t.length - 1; i++) { five = LETTERS.indexOf(t[i]); check += five * (2 * i + 3); for (k = 0; k < 5; k++) if (five >> k & 1) found.push(i * 5 + k + 1); }
+  return found.length && LETTERS[check % 32] === t[t.length - 1] ? found : null;
+}
+// ----- the online list: the same rules as StoreList.cs, only what this page needs -----
+var LIST = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]local\b/.test(location.search) ? '/store-list.txt' : 'https://zellkuro.github.io/Virtual-Odyssey-VR/store-list.txt';
+var SHOPS = ['meta.com', 'steampowered.com', 'sidequestvr.com', 'itch.io', 'picoxr.com'];
+function shopLink(link) { try { var u = new URL(link); return u.protocol === 'https:' && !u.username && !u.password && SHOPS.some(function (s) { return u.hostname === s || u.hostname.endsWith('.' + s); }) ? u.href : ''; } catch (e) { return ''; } }
+function film(link) { var m = /^https:\/\/(?:www\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})(?:[?&#].*)?$/.exec(link); return m ? m[1] : ''; }
+function today() { var d = new Date(), two = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
+function read(text) {
+  var parts = text.replace(/\r/g, '').split('\ngame:'), games = {}, checked = '';
+  function two(line) { var c = line.indexOf(':'); return c < 1 ? ['', ''] : [line.slice(0, c).trim().toLowerCase(), line.slice(c + 1).trim()]; }
+  parts[0].split('\n').forEach(function (l) { l = two(l); if (l[0] === 'checked') checked = l[1]; });
+  parts.slice(1).forEach(function (block, i) {
+    var lines = block.split('\n'), g = { name: lines[0].trim(), number: i + 1, price: '', was: '', ends: '', note: '', film: '', shops: [] };
+    lines.slice(1).forEach(function (l) {
+      l = two(l); if (l[0] === 'number' && /^\d+$/.test(l[1])) g.number = +l[1]; else if (l[0] === 'trailer') g.film = film(l[1]); else if (l[0] === 'store') { var b = l[1].split('|').map(function (x) { return x.trim(); }), to = b.length === 4 && shopLink(b[3]); if (to) g.shops.push({ name: b[0], line: b[1], cost: b[2], link: to }); }
+      else if (l[0] === 'price' || l[0] === 'was' || l[0] === 'ends' || l[0] === 'note') g[l[0]] = l[1];
+    });
+    if (g.was && /^\d{4}-\d\d-\d\d$/.test(g.ends) && g.ends < today()) { var sale = g.price.replace('From ', ''); if (sale.length <= 8) g.shops.forEach(function (s) { if (s.cost === sale) s.cost = g.was; }); g.price = g.price.replace(sale, function () { return g.was; }); g.was = g.note = ''; } // the sale is over
+    if (g.shops.length) games[g.number] = g;
+  });
+  return { games: games, checked: checked };
+}
+// ----- the page -----
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+function get(id) { return document.getElementById(id); }
+function say(text, bad) { get('say').textContent = text; get('say').className = 'say' + (bad ? ' bad' : ''); }
+function card(g) {
+  var panel = el('section', 'panel game'), box = el('div'), top = el('div', 'top'), side = el('div'), price = el('div', 'price', g.price), shops = el('div', 'shops'); panel.appendChild(box); box.appendChild(top);
+  if (g.film) { var i = el('img'); i.alt = ''; i.loading = 'lazy'; i.src = 'https://i.ytimg.com/vi/' + g.film + '/mqdefault.jpg'; i.onerror = function () { i.remove(); }; top.appendChild(i); }
+  side.appendChild(el('h2', '', g.name)); if (g.was) price.appendChild(el('s', '', g.was)); side.appendChild(price); if (g.note) side.appendChild(el('div', 'note', g.note));
+  if (g.film) { var f = el('a', 'film', 'Watch the trailer'); f.href = 'https://www.youtube.com/watch?v=' + g.film; f.target = '_blank'; f.rel = 'noopener'; side.appendChild(f); }
+  top.appendChild(side); g.shops.forEach(function (s, k) { var a = el('a', 'shop' + (k ? '' : ' first')), t = el('span'); a.href = s.link; a.target = '_blank'; a.rel = 'noopener'; t.appendChild(el('b', '', s.name)); if (s.line) t.appendChild(el('small', '', s.line)); a.appendChild(t); a.appendChild(el('span', '', s.cost)); shops.appendChild(a); });
+  box.appendChild(shops); return panel;
+}
+var list = null, turn = 0;
+function load() { return list ? Promise.resolve(list) : fetch(LIST).then(function (r) { if (!r.ok) throw new Error('list ' + r.status); return r.text(); }).then(function (t) { var l = read(t); if (!Object.keys(l.games).length) throw new Error('empty list'); return list = l; }); }
+function show(text) {
+  var numbers = numbersIn(text), mine = ++turn; get('games').textContent = ''; get('keep').hidden = true; get('earn').hidden = true; get('checked').textContent = ''; get('shared').textContent = '';
+  if (!clean(text)) return say(''); if (!numbers) return say('That code isn\'t right. Check each letter, or look at the sign in the VR store again.', true);
+  say('Getting your list...'); load().then(function (l) {
+    if (mine !== turn) return; var have = numbers.filter(function (n) { return l.games[n]; }), gone = numbers.length - have.length; have.forEach(function (n) { get('games').appendChild(card(l.games[n])); });
+    say((have.length === 1 ? '1 game' : have.length + ' games') + ' on your list.' + (gone ? ' ' + (gone === 1 ? '1 game is' : gone + ' games are') + ' no longer in the store.' : '')); get('keep').hidden = false;
+    if (l.checked) get('checked').textContent = 'Prices checked ' + l.checked + '. The shop\'s own price counts.'; get('earn').hidden = !have.length; if (location.hash.slice(1) !== clean(text)) history.replaceState(null, '', '#' + clean(text));
+  }).catch(function () { if (mine === turn) say('The list couldn\'t be reached. Check your internet and press Show again.', true); });
+}
+get('form').addEventListener('submit', function (e) { e.preventDefault(); show(get('code').value); get('code').blur(); });
+get('share').addEventListener('click', function () {
+  var link = location.href, done = function (t) { get('shared').textContent = t; };
+  if (navigator.share) navigator.share({ title: 'My VR games', text: 'My VR games from Virtual Odyssey', url: link }).catch(function () { }); // the phone's own way to send something: message, mail, notes
+  else if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { done('Link copied. Paste it in a message to yourself.'); }, function () { done('Bookmark this page to keep it.'); }); else done('Bookmark this page to keep it.');
+});
+function fromAddress() { var t = clean(decodeURIComponent(location.hash.slice(1).replace(/%(?![0-9a-f]{2})/gi, ''))); if (t) { get('code').value = t; show(t); } }
+window.addEventListener('hashchange', fromAddress); fromAddress();
+</script></body></html>

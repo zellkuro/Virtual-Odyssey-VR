@@ -12,11 +12,13 @@
 #   store    one line for each shop, best one first, up to four:  name | small line | price | link
 #   trailer  a YouTube link.
 # "take home" is the short web address people type on their phone to open their list. While it is empty, the store doesn't speak of phones or codes.
+# "quick page" is the folder with the same page on this website, which never sleeps: the button "Open my list" in the store opens it. While it is empty, the button opens the "take home" address.
 # If something in a block is wrong, that game keeps the values it already had. In Unity, VOVR > Check Store List says what is wrong.
 # Shop links must lead to meta.com, steampowered.com, sidequestvr.com, itch.io or picoxr.com.
 
 checked: Dec 23
 take home: vovr.bonto.page/list
+quick page: list/
 
 game: Blade and Sorcery
 number: 1
